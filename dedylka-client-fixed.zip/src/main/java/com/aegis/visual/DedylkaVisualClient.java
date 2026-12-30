@@ -112,8 +112,7 @@ public final class DedylkaVisualClient implements ClientModInitializer {
         properties.setProperty("autoShift", String.valueOf(autoShift));
         properties.setProperty("blackHitboxes", String.valueOf(blackHitboxes));
         properties.setProperty("springSwing", String.valueOf(springSwing));
-17:18
-properties.setProperty("aspectPreset", String.valueOf(aspectPreset));
+        properties.setProperty("aspectPreset", String.valueOf(aspectPreset));
 
         try {
             Files.createDirectories(CONFIG_PATH.getParent());
