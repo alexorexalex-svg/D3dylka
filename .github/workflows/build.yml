@@ -31,4 +31,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: DEDYLKA-CLIENT-2.0-JAR
-          path: build/libs/*.jar
+          path: dedylka-client-fixed.zip/build/libs/*.jar
+          if-no-files-found: error
