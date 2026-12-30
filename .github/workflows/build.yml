@@ -25,6 +25,7 @@ jobs:
 
       - name: Build mod
         run: gradle build
+        working-directory: ./dedylka-client-fixed.zip
 
       - name: Upload JAR
         uses: actions/upload-artifact@v4
