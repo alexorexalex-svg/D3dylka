@@ -38,11 +38,6 @@ public final class DedylkaVisualClient implements ClientModInitializer {
     @Override
     @SuppressWarnings("deprecation")
     public void onInitializeClient() {
-        MinecraftClient client = MinecraftClient.getInstance();
-
-        originalWidth = client.getWindow().getWidth();
-        originalHeight = client.getWindow().getHeight();
-
         loadConfig();
 
         openMenuKey = KeyBindingHelper.registerKeyBinding(
@@ -55,6 +50,15 @@ public final class DedylkaVisualClient implements ClientModInitializer {
         );
 
         ClientTickEvents.END_CLIENT_TICK.register(mc -> {
+
+            // Запоминаем размер окна после его создания.
+            if (originalWidth == 0 || originalHeight == 0) {
+                if (mc.getWindow() != null) {
+                    originalWidth = mc.getWindow().getWidth();
+                    originalHeight = mc.getWindow().getHeight();
+                }
+            }
+
             while (openMenuKey.wasPressed()) {
                 if (mc.currentScreen == null) {
                     mc.setScreen(new DedylkaMenuScreen());
@@ -79,10 +83,13 @@ public final class DedylkaVisualClient implements ClientModInitializer {
 
             stretchHud = Boolean.parseBoolean(
                     properties.getProperty("stretchHud", "false"));
+
             autoShift = Boolean.parseBoolean(
                     properties.getProperty("autoShift", "false"));
+
             blackHitboxes = Boolean.parseBoolean(
                     properties.getProperty("blackHitboxes", "false"));
+
             springSwing = Boolean.parseBoolean(
                     properties.getProperty("springSwing", "false"));
 
@@ -105,11 +112,14 @@ public final class DedylkaVisualClient implements ClientModInitializer {
         properties.setProperty("autoShift", String.valueOf(autoShift));
         properties.setProperty("blackHitboxes", String.valueOf(blackHitboxes));
         properties.setProperty("springSwing", String.valueOf(springSwing));
-        properties.setProperty("aspectPreset", String.valueOf(aspectPreset));
+17:18
+properties.setProperty("aspectPreset", String.valueOf(aspectPreset));
 
         try {
             Files.createDirectories(CONFIG_PATH.getParent());
-try (OutputStream output = Files.newOutputStream(CONFIG_PATH)) {
+
+            try (OutputStream output =
+                         Files.newOutputStream(CONFIG_PATH)) {
                 properties.store(output, "DEDYLKA CLIENT settings");
             }
 
@@ -179,3 +189,4 @@ try (OutputStream output = Files.newOutputStream(CONFIG_PATH)) {
         }
     }
 }
+
